@@ -4,6 +4,8 @@
 
 皮肤来自 [superShen0916/doubao-work-skin](https://github.com/superShen0916/doubao-work-skin)（MIT），通过本地 CDP 运行时注入，不修改豆包工作安装包。
 
+绿色包下载：[Releases](https://github.com/Tisakonicc/doubao-work-skin-portable/releases/latest)（`doubao-skin-1.0.0-portable.zip`）。
+
 ## 使用
 
 1. 解压整个压缩包，保持 `豆包皮肤` 文件夹结构完整（`runtime`、`skins`、`src` 必须在一起）。
