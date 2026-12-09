@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dws-token" content="__DWS_TOKEN__">
+<title>豆包皮肤画廊</title>
+<link rel="stylesheet" href="/panel.css?v=__CACHE__">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c6cf6'/%3E%3Ccircle cx='16' cy='13' r='5' fill='white' opacity='.9'/%3E%3Cpath d='M6 26c2.5-5 6-7.5 10-7.5S23.5 21 26 26z' fill='white' opacity='.55'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="aurora"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <h1>豆包皮肤画廊</h1>
+      <p class="brand-sub">为豆包工作桌面端换装 · 内置 13 套皮肤</p>
+    </div>
+  </div>
+  <div class="actions">
+    <div class="status" id="status" data-state="idle">
+      <span class="dot"></span>
+      <span id="status-text">正在读取状态…</span>
+    </div>
+    <label class="switch" title="一键开启 / 关闭皮肤">
+      <input type="checkbox" id="master-toggle">
+      <span class="slider"></span>
+      <span class="switch-label">换肤</span>
+    </label>
+    <button class="btn ghost" id="btn-launch">启动豆包</button>
+    <button class="btn ghost" id="btn-disable">恢复官方外观</button>
+  </div>
+</header>
+
+<main>
+  <section class="panel-block" aria-label="自动跟随系统">
+    <div class="block-head">
+      <div>
+        <h2>跟随系统深浅色</h2>
+        <p>开启后，面板会根据系统外观在下面两套皮肤之间自动切换。</p>
+      </div>
+      <label class="switch slim">
+        <input type="checkbox" id="auto-toggle">
+        <span class="slider"></span>
+        <span class="switch-label">自动</span>
+      </label>
+    </div>
+    <div class="auto-row">
+      <label class="field">
+        <span>浅色模式皮肤</span>
+        <select id="light-select"></select>
+      </label>
+      <label class="field">
+        <span>深色模式皮肤</span>
+        <select id="dark-select"></select>
+      </label>
+      <div class="system-hint" id="system-hint">当前系统外观：—</div>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery" aria-label="皮肤列表"></section>
+  <p class="empty" id="empty" hidden>没有找到皮肤目录。</p>
+</main>
+
+<footer class="footer">
+  <span>快捷键：<kbd>←</kbd><kbd>→</kbd> 切换皮肤 · <kbd>1</kbd>–<kbd>9</kbd> 快速选择 · <kbd>空格</kbd> 开关皮肤 · <kbd>A</kbd> 自动跟随 · <kbd>R</kbd> 恢复官方外观</span>
+  <span class="footer-note" id="footer-note"></span>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h3 id="modal-title">需要重启豆包工作</h3>
+    <p id="modal-text"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modal-cancel">稍后手动启动</button>
+      <button class="btn primary" id="modal-confirm">立即重启并应用</button>
+    </div>
+  </div>
+</div>
+
+<script src="/panel.js?v=__CACHE__"></script>
+</body>
+</html>

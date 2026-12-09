@@ -1,0 +1,480 @@
+/* 豆包工作页面内的悬浮「皮肤」标签与画廊弹窗（由注入器写入页面） */
+
+#doubao-work-skin-tag {
+  position: fixed !important;
+  right: 18px !important;
+  bottom: 132px !important;
+  z-index: 2147483000 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 40px !important;
+  padding: 0 15px 0 12px !important;
+  margin: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 999px !important;
+  background: rgba(16, 18, 28, 0.82) !important;
+  color: #f4f5ff !important;
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.5px !important;
+  cursor: pointer !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(0, 0, 0, 0.08) inset !important;
+  backdrop-filter: blur(14px) saturate(1.1) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.1) !important;
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  text-align: left !important;
+  user-select: none !important;
+}
+
+#doubao-work-skin-tag:hover {
+  transform: translateY(-2px) !important;
+  background: rgba(28, 31, 46, 0.92) !important;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45) !important;
+}
+
+#doubao-work-skin-tag:active {
+  transform: translateY(0) !important;
+}
+
+#doubao-work-skin-tag:focus-visible {
+  outline: 2px solid #8b7bff !important;
+  outline-offset: 2px !important;
+}
+
+#doubao-work-skin-tag .dws-tag-dot {
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, var(--dws-accent, #8b7bff), var(--dws-accent-alt, #4fd1a5)) !important;
+  box-shadow: 0 0 10px var(--dws-accent, #8b7bff) !important;
+  flex: none !important;
+}
+
+#doubao-work-skin-tag-popup {
+  position: fixed !important;
+  right: 18px !important;
+  bottom: 184px !important;
+  z-index: 2147483001 !important;
+  width: 340px !important;
+  max-width: calc(100vw - 36px) !important;
+  max-height: min(72vh, 560px) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  padding: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 18px !important;
+  background: rgba(14, 16, 25, 0.96) !important;
+  color: #f2f3fb !important;
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: blur(20px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
+  animation: dws-tag-in 0.18s ease !important;
+}
+
+@keyframes dws-tag-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+#doubao-work-skin-tag-popup .dws-tag-head {
+  flex: none !important;
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin-bottom: 12px !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #f7f7ff !important;
+  margin: 0 !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-sub {
+  font-size: 11px !important;
+  color: #8f95b2 !important;
+  margin: 0 !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-grid {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: auto !important;
+  padding-right: 2px !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-card {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-height: 64px !important;
+  box-sizing: border-box !important;
+  padding: 10px 11px !important;
+  margin: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.34)), linear-gradient(140deg, var(--card-a), var(--card-b)) !important;
+  color: #fff !important;
+  font-family: inherit !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  overflow: hidden !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35) !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-card:focus-visible {
+  outline: 2px solid #b8acff !important;
+  outline-offset: 2px !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-card[data-current="1"] {
+  border-color: rgba(79, 209, 165, 0.85) !important;
+  box-shadow: 0 0 0 1px rgba(79, 209, 165, 0.6), 0 10px 22px rgba(0, 0, 0, 0.35) !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-name {
+  display: block !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-id {
+  display: block !important;
+  margin-top: 3px !important;
+  font-size: 10px !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-badge {
+  position: absolute !important;
+  top: 7px !important;
+  right: 8px !important;
+  padding: 1px 6px !important;
+  border-radius: 999px !important;
+  background: rgba(79, 209, 165, 0.22) !important;
+  border: 1px solid rgba(79, 209, 165, 0.55) !important;
+  color: #c9f7e5 !important;
+  font-size: 9px !important;
+  line-height: 1.5 !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-foot {
+  flex: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin-top: 12px !important;
+  padding-top: 10px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-hint {
+  font-size: 10.5px !important;
+  color: #7c829f !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-restore {
+  padding: 5px 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #d9dcf2 !important;
+  font-family: inherit !important;
+  font-size: 11.5px !important;
+  cursor: pointer !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-restore:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+@media (max-width: 720px) {
+  #doubao-work-skin-tag { bottom: 96px !important; }
+  #doubao-work-skin-tag-popup {
+    bottom: 148px !important;
+    width: 300px !important;
+  }
+}
+
+/* ── 设置 / 导入 / 提示 ── */
+#doubao-work-skin-tag-popup .dws-tag-head-titles {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-head-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-icon-btn {
+  width: 26px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #d9dcf2 !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-view {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  font-size: 12px !important;
+  color: #c9cde4 !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-label {
+  flex: none !important;
+  color: #aab0c9 !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-select,
+#doubao-work-skin-tag-popup .dws-tag-input {
+  min-width: 0 !important;
+  flex: 1 !important;
+  height: 28px !important;
+  padding: 0 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #eef0ff !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  outline: none !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-select option {
+  background: #161a28 !important;
+  color: #eef0ff !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-color {
+  width: 44px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  cursor: pointer !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-color::-webkit-color-swatch-wrapper {
+  padding: 2px !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-color::-webkit-color-swatch {
+  border: 0 !important;
+  border-radius: 5px !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-check {
+  width: 15px !important;
+  height: 15px !important;
+  accent-color: #7c6cf6 !important;
+  cursor: pointer !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-btn {
+  height: 30px !important;
+  padding: 0 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 9px !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #e6e8fa !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-btn:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-btn:disabled {
+  opacity: 0.45 !important;
+  cursor: default !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-primary {
+  border-color: transparent !important;
+  background: linear-gradient(135deg, #9c8bff, #6d5bf0) !important;
+  color: #ffffff !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-actions {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  margin-top: 2px !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-preview {
+  display: grid !important;
+  place-items: center !important;
+  height: 96px !important;
+  border: 1px dashed rgba(255, 255, 255, 0.2) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  color: #7c829f !important;
+  font-size: 11px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-preview img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+#doubao-work-skin-tag-popup .dws-tag-tip {
+  margin: 2px 0 0 !important;
+  color: #7c829f !important;
+  font-size: 10.5px !important;
+  line-height: 1.5 !important;
+}
+
+#doubao-work-skin-tag-toast {
+  position: fixed !important;
+  top: 18px !important;
+  left: 50% !important;
+  transform: translate(-50%, -8px) !important;
+  z-index: 2147483100 !important;
+  padding: 9px 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 10px !important;
+  background: rgba(18, 21, 33, 0.94) !important;
+  color: #eef0ff !important;
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif !important;
+  font-size: 12.5px !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  transition: opacity 0.18s ease, transform 0.18s ease !important;
+}
+
+#doubao-work-skin-tag-toast[data-visible="1"] {
+  opacity: 1 !important;
+  transform: translate(-50%, 0) !important;
+}
+
+/* 点击后立即显示切换中状态，避免"点了没反应"的错觉 */
+.dws-tag-card[data-pending="1"] {
+  position: relative !important;
+  overflow: hidden !important;
+  border-color: rgba(255, 255, 255, 0.66) !important;
+}
+
+.dws-tag-card[data-pending="1"]::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.34) 50%, transparent 80%) !important;
+  animation: dws-tag-sweep 1s linear infinite !important;
+  pointer-events: none !important;
+}
+
+@keyframes dws-tag-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+/* 导入皮肤的删除按钮：右上角 ×，二次确认后才删除 */
+.dws-tag-card {
+  position: relative !important;
+}
+
+.dws-tag-remove {
+  position: absolute !important;
+  top: 5px !important;
+  right: 5px !important;
+  z-index: 3 !important;
+  width: 18px !important;
+  height: 18px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: rgba(0, 0, 0, 0.42) !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  line-height: 18px !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  opacity: 0.85 !important;
+}
+
+.dws-tag-remove:hover {
+  opacity: 1 !important;
+  background: #d9534f !important;
+}
+
+.dws-tag-remove[data-confirm="1"] {
+  width: auto !important;
+  padding: 0 6px !important;
+  background: #d9534f !important;
+  opacity: 1 !important;
+}
