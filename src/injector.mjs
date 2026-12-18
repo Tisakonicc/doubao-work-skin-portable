@@ -903,6 +903,11 @@ async function runWatch(opts) {
       return;
     }
     const dir = path.join(skinsRoot, id);
+    // 删除当前正在监听的皮肤前先停掉 watcher，避免目录被删后事件风暴反复报错。
+    if (watcher && skin?.directoryPath && path.resolve(skin.directoryPath).toLowerCase() === path.resolve(dir).toLowerCase()) {
+      try { watcher.close(); } catch {}
+      watcher = null;
+    }
     await fs.rm(dir, { recursive: true, force: true });
     themeCache.delete(id);
     themes = await readSkinSummaries(skinsRoot);
@@ -989,6 +994,7 @@ async function runWatch(opts) {
   }
 
   function watchSkinDir(dir) {
+    let lastError = "";
     return watchFs(dir, { recursive: true }, async (eventType, filename) => {
       if (!filename || restoring) return;
       console.log(`[watch] 皮肤文件变化: ${filename} (${eventType})，重新加载...`);
@@ -997,9 +1003,18 @@ async function runWatch(opts) {
         skin = await loadTheme({ skinDir: dir });
         themes = await readSkinSummaries(skinsRoot);
         await synchronizeTargets(true);
+        lastError = "";
         console.log("[watch] 热更新完成");
       } catch (e) {
-        console.error(`[watch] 重新加载皮肤失败: ${e.message}`);
+        // 皮肤目录已被删除时停止监听并只记录一次，避免大量重复报错。
+        if (e.message.includes("皮肤配置不存在")) {
+          if (lastError !== e.message) console.error(`[watch] 重新加载皮肤失败: ${e.message}`);
+          lastError = e.message;
+          if (watcher) { try { watcher.close(); } catch {} watcher = null; }
+          return;
+        }
+        if (lastError !== e.message) console.error(`[watch] 重新加载皮肤失败: ${e.message}`);
+        lastError = e.message;
       }
     });
   }

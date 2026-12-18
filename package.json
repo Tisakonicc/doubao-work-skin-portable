@@ -1,6 +1,6 @@
 {
   "name": "doubao-work-skin-gallery",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "豆包工作桌面端皮肤画廊插件（macOS / Windows）：内置 13 套皮肤、可视化面板切换、一键开关与 Skill 包",
   "type": "module",
   "main": "skin.mjs",

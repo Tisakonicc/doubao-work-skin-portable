@@ -17,8 +17,8 @@ function macAllowlist() {
 // M6：discoverAppInstall 每次会 spawn 多个 powershell（WMI 进程枚举 + Appx 包探测），
 // 而 assertDoubaoWorkPort 在每次 HTTP/WS 握手前都要建白名单。把结果缓存 30 秒，
 // 避免同一进程内反复 spawn。已知限制：缓存期内应用路径变化不会被察觉（安装路径在会话内基本不变，可接受）。
-export const DISCOVER_CACHE_TTL_MS = 30_000;
-export const PORT_OWNER_CACHE_TTL_MS = 10_000;
+export const DISCOVER_CACHE_TTL_MS = 60_000;
+export const PORT_OWNER_CACHE_TTL_MS = 30_000;
 let _cachedWinInstall = { install: null, at: 0 };
 const _verifiedPortOwners = new Map();
 
@@ -46,7 +46,7 @@ async function winAllowlist(discover, { useCache = false } = {}) {
   if (install?.mainBinary) set.add(install.mainBinary.toLowerCase());
   if (install?.helperBinary) set.add(install.helperBinary.toLowerCase());
   if (set.size === 0) throw new Error("未找到已安装的豆包工作，无法建立可信进程白名单");
-  return set;
+  return { allow: set, processPaths: install?.processPaths || null };
 }
 
 // 不信任 CDP 返回的 Browser 名称、页面标题或命令行子串。
@@ -79,9 +79,14 @@ export async function assertDoubaoWorkPort(port, deps = {}) {
     const cached = useOwnerCache ? _verifiedPortOwners.get(cacheKey) : null;
     if (cached && cached.pidKey === pidKey && now() - cached.at < ownerCacheTtlMs) return;
 
-    const allow = platformName === "win32" ? await winAllowlist(discoverAppInstall, { useCache: useInstallCache }) : macAllowlist();
+    const allowInfo = platformName === "win32"
+      ? await winAllowlist(discoverAppInstall, { useCache: useInstallCache })
+      : { allow: macAllowlist(), processPaths: null };
+    const allow = allowInfo.allow;
     for (const pid of pids) {
-      const exe = await getProcessExecutable(pid);
+      // 优先复用安装发现阶段拿到的 PID→路径，缺失时再单独查询。
+      const knownExe = allowInfo.processPaths?.[pid];
+      const exe = knownExe || await getProcessExecutable(pid);
       const normalized = platformName === "win32" ? String(exe || "").toLowerCase() : String(exe || "").trim();
       if (!normalized) throw new Error("监听进程可执行文件路径为空");
       if (!allow.has(normalized)) throw new Error(`监听进程不属于豆包工作：${exe}`);

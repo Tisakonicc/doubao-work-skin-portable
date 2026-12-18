@@ -134,16 +134,26 @@ async function discoverFromRunningProcess() {
         $_.Name -match 'Doubao|DoubaoWork' -and $_.ExecutablePath
       } | Select-Object ProcessId, Name, ExecutablePath, CommandLine | ConvertTo-Json -Compress
     `;
-    const result = parsePowerShellJson(await runPowerShell(script));
+    const result = parsePowerShellJson(await runPowerShell(script, { timeout: 20_000 }));
     if (!result) return null;
-    const main = pickMainProcessRow(result);
+    const rows = Array.isArray(result) ? result : [result];
+    const main = pickMainProcessRow(rows);
     if (!main) return null;
     // 根据路径判断安装类型：WindowsApps 目录下的是 Store 版
     const isStore = /[\\/]WindowsApps[\\/]/i.test(main.ExecutablePath);
+    // 顺手缓存本批豆包进程的 PID→可执行路径，供 CDP 端口归属校验直接复用，
+    // 避免校验时再单独启动一次 PowerShell 查询进程路径（本机单次约 3-4 秒）。
+    const processPaths = {};
+    for (const row of rows) {
+      const pid = Number(row?.ProcessId ?? row?.pid);
+      const exe = row?.ExecutablePath ?? row?.executablePath;
+      if (Number.isInteger(pid) && pid > 0 && typeof exe === "string" && exe) processPaths[pid] = exe;
+    }
   return {
       type: isStore ? "store" : "desktop",
       mainBinary: main.ExecutablePath,
       helperBinary: main.ExecutablePath,
+      processPaths,
       version: null,
     };
   } catch {
@@ -340,8 +350,8 @@ export async function findListeningPids(port, { execFileImpl = execFileAsync } =
 
 export async function getProcessExecutable(pid) {
   try {
-    const script = `(Get-CimInstance Win32_Process -Filter "ProcessId=${Number(pid)}").ExecutablePath`;
-    const output = await runPowerShell(script);
+    const script = `(Get-Process -Id ${Number(pid)} -ErrorAction Stop).Path`;
+    const output = await runPowerShell(script, { timeout: 20_000 });
     return output || null;
   } catch {
     return null;
